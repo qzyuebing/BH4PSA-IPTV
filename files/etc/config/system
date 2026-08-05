@@ -1,0 +1,41 @@
+
+config system
+	option ttylogin '0'
+	option log_size '64'
+	option urandom_seed '0'
+	option compat_version '1.1'
+	option timezone 'CST-8'
+	option zonename 'Asia/Shanghai'
+	option log_proto 'udp'
+	option conloglevel '3'
+	option cronloglevel '9'
+	option hostname 'IPTV'
+
+config timeserver 'ntp'
+	list server 'ntp.tencent.com'
+	list server 'ntp1.aliyun.com'
+	list server 'ntp.ntsc.ac.cn'
+	list server 'cn.ntp.org.cn'
+
+config imm_init
+	option lang '1'
+	option anon_mount '1'
+	option system_chn '1'
+	option ipv6 '1'
+
+config led
+	option name 'iptv'
+	option trigger 'netdev'
+	option dev 'lan2'
+	list mode 'tx'
+	list mode 'rx'
+	option sysfs 'red:status'
+
+config led
+	option sysfs 'green:status'
+	option trigger 'netdev'
+	list mode 'tx'
+	list mode 'rx'
+	option dev 'wan'
+	option name 'wan口'
+
